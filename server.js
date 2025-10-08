@@ -4,7 +4,9 @@ import morgan from "morgan";
 import cors from "cors";
 import userRouter from "./src/routes/userroutes.js";
 import postsRouter from "./src/routes/postusers.js";
-const Port = 8000;
+import dotenv from "dotenv";
+dotenv.config();
+
 const app = express();
 
 //&=============middleware====================>
@@ -21,15 +23,15 @@ app.use("/users", userRouter);
 app.use("/posts", postsRouter);
 
 
-
+//&=============limit====================>
 
 
 //&=============database====================>
 database();
 
 //&=============server====================>
-app.listen(Port, () => {
-  console.log(`Server is running on port ${Port}`);
+app.listen(process.env.PORT, () => {
+  console.log(`Server is running on port ${process.env.PORT}`);
 });
 
 export default app;
