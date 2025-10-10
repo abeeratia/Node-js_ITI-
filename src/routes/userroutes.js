@@ -7,6 +7,7 @@ import {
 } from "../controller/usercontroller.js";
 import { Router } from "express";
 import validator from "../middleware/validator.js";
+// import { createUserSchema } from "../utils/Schemas/index.js";
 import { createUserSchema } from "../utils/Schemas/createUserSchema.js";
 
 const userRouter = Router();

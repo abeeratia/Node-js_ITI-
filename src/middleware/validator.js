@@ -1,11 +1,10 @@
-import { CustomError } from "../utils/customError.js";
 
 const validator = (schema) => {
   return async (req, res, next) => {
     const { error } = schema.validate(req.body, { abortEarly: false });
 
     if (error) {
-      return next(new CustomError(error.message, 400));
+       return res.status(400).json({ message: error.message });//throw new CustomError(error.message, 400);
     }
 
     next();

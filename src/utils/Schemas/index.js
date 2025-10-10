@@ -1,1 +1,2 @@
-export * from "./createUserSchema.js";
+import createUserSchema from "./createUserSchema.js";
+export { createUserSchema };

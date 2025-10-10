@@ -5,6 +5,8 @@ import cors from "cors";
 import userRouter from "./src/routes/userroutes.js";
 import postsRouter from "./src/routes/postusers.js";
 import dotenv from "dotenv";
+import { errorHandler } from "./src/middleware/errorHandler.js";
+import { limiter } from "./src/middleware/rateLimiter.js";
 dotenv.config();
 
 const app = express();
@@ -13,7 +15,8 @@ const app = express();
 app.use(express.json());
 app.use(morgan("dev"));
 app.use(cors());
-
+app.use(limiter);
+app.use(errorHandler);
 
 
 //&=============routes====================>
