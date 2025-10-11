@@ -52,6 +52,7 @@ const getAllUsers = async (req, res) => {
       message: "Users fetched successfully",
       data: users,
       total: totalUsers,
+      results: users.length,
       page,
       limit,
       totalPage: Math.ceil(totalUsers / limit),

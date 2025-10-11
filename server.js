@@ -7,9 +7,20 @@ import postsRouter from "./src/routes/postusers.js";
 import dotenv from "dotenv";
 import { errorHandler } from "./src/middleware/errorHandler.js";
 import { limiter } from "./src/middleware/rateLimiter.js";
+import userAuth from "./src/routes/authroutes.js";
+import helmet from "helmet";
+import mongoSanitize from "express-mongo-sanitize";
+import { xss } from "express-xss-sanitizer";
+import hpp from "hpp";
+
 dotenv.config();
 
 const app = express();
+//&=============security====================>
+app.use(helmet());
+app.use(mongoSanitize());  
+app.use(xss());             
+app.use(hpp());             
 
 //&=============middleware====================>
 app.use(express.json());
@@ -25,6 +36,7 @@ app.use("/users", userRouter);
 
 app.use("/posts", postsRouter);
 
+app.use("/auth", userAuth);
 
 //&=============limit====================>
 
